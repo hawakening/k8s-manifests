@@ -83,18 +83,3 @@ router to `int.hwkn.dev` makes the operator delete its records in the old zone. 
 
 1. Delete the `hwkn.internal` zone (and its hand-made CNAMEs) in the NetBird dashboard.
 2. Add TCP 443 to the `k8s-services` policy.
-
-## Removing the Tailscale operator
-
-The old `tailscale-operator` Application had no resources finalizer, so pruning it from the
-app-of-apps leaves its resources behind. Clean up once:
-
-```sh
-kubectl delete application -n argocd tailscale-operator --ignore-not-found
-kubectl delete namespace tailscale
-kubectl get crd -o name | grep tailscale.com | xargs -r kubectl delete
-kubectl delete ingressclass tailscale
-```
-
-Afterwards revoke the OAuth client and remove the `hwkn-prod-tailscale-operator` device in the
-Tailscale admin console.
